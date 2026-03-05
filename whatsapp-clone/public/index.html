@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Web Clone</title>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Login Screen -->
+    <div id="login-container" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fab fa-whatsapp whatsapp-icon-large"></i>
+                <h2>Bienvenido a ChatApp</h2>
+                <p>Ingresa un nombre para conectarte con tus amigos</p>
+            </div>
+            <form id="login-form">
+                <input type="text" id="username-input" placeholder="Tu nombre..." autocomplete="off" required>
+                <button type="submit" class="btn-primary">Entrar al chat</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat App -->
+    <div id="app-container" class="app-container hidden">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <header class="sidebar-header">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Yo&background=25d366&color=fff" alt="Profile" id="my-avatar" class="avatar">
+                    <span id="my-name">Usuario</span>
+                </div>
+                <div class="sidebar-actions">
+                    <button class="icon-btn" title="Modo oscuro" id="theme-toggle"><i class="fas fa-moon"></i></button>
+                    <button class="icon-btn" title="Nuevo chat"><i class="fas fa-comment-dots"></i></button>
+                    <button class="icon-btn" title="Menú"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </header>
+            
+            <div class="search-bar">
+                <div class="search-input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Busca un chat o inicia uno nuevo">
+                </div>
+            </div>
+
+            <div class="chat-list" id="active-users-list">
+                <!-- Users will be populated here dynamically -->
+                <div class="chat-item active">
+                    <img src="https://ui-avatars.com/api/?name=Chat+General&background=128C7E&color=fff" alt="Group" class="avatar">
+                    <div class="chat-info">
+                        <div class="chat-title">
+                            <h4>Chat General</h4>
+                        </div>
+                        <p class="chat-last-msg">Sala principal con todos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chat-window">
+            <header class="chat-header">
+                <div class="chat-header-info">
+                    <img src="https://ui-avatars.com/api/?name=Chat+General&background=128C7E&color=fff" alt="Group" class="avatar">
+                    <div class="chat-title-info">
+                        <h3>Chat General</h3>
+                        <p id="typing-indicator" class="typing-indicator">En línea</p>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn"><i class="fas fa-video"></i></button>
+                    <button class="icon-btn"><i class="fas fa-phone"></i></button>
+                    <button class="icon-btn"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                </div>
+            </header>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will appear here -->
+                <div class="message-container system">
+                    <div class="system-message">Bienvenido al Chat General</div>
+                </div>
+            </div>
+
+            <footer class="chat-input-area">
+                <button class="icon-btn"><i class="far fa-smile"></i></button>
+                <button class="icon-btn"><i class="fas fa-paperclip"></i></button>
+                <form id="message-form" class="message-form">
+                    <input type="text" id="message-input" placeholder="Escribe un mensaje aquí..." autocomplete="off">
+                    <button type="submit" class="icon-btn send-btn" id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </form>
+                <button class="icon-btn microphone-btn" id="mic-btn"><i class="fas fa-microphone"></i></button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Socket.IO library to be injected from the server -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
